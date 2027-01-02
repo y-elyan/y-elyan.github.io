@@ -392,7 +392,7 @@ html.gate nav .links{visibility:hidden}html.gate #loader{display:none}
 .ro .cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px 34px}.ro .cs>div>b{display:block;font-size:15px;color:var(--acc2);margin-bottom:6px}
 .ro ul{list-style:none;margin:0;padding:0}.ro li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4}.ro li small{display:block;color:var(--soft);font-size:14px}
 #gnext{align-self:flex-start;position:relative;overflow:hidden;min-height:52px;padding:0 26px;animation:rise .8s var(--ease) 1.45s both}#gnext i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--acc2);transform:scaleX(0);transform-origin:0 50%}
-#gate.run #gnext i{animation:fill 8.4s linear .6s forwards}@keyframes fill{to{transform:none}}
+#gate.run #gnext i{animation:fill 13.4s linear .6s forwards}@keyframes fill{to{transform:none}}
 .gh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(16px,3vh,32px)}.gh h2{font-size:clamp(27px,5vw,64px);margin:0;outline:none}.gh em{display:inline-block}#gback{flex:none;min-height:44px;font-size:14.5px;padding:0 16px}
 .gc{flex:1;display:flex;gap:14px;min-height:300px}
 .gc button{flex:1 1 0;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px;text-align:left;white-space:normal;border-radius:18px;padding:clamp(20px,2.4vw,34px);background:var(--bg2);position:relative;transition:flex-grow .55s var(--ease),background-color .3s,color .3s,border-color .3s}
@@ -968,7 +968,7 @@ let t=null,busy=false;
 const atEnd=()=>{const p=$('g1');return p.scrollTop+p.clientHeight>=p.scrollHeight-4};/* small phones: let the brief scroll before it slides */
 const side=n=>{clearTimeout(t);G.classList.remove('run');G.classList.toggle('two',n===2);$('g1').inert=n===2;$('g2').inert=n===1};
 const next=()=>{if(G.classList.contains('two'))return;side(2);setTimeout(()=>$('gq').focus({preventScroll:true}),reduce?50:900)};
-const openGate=n=>{H.classList.remove('leave');H.classList.add('gate');if(window.lenis)lenis.stop();side(n);mark();if(n===1){G.classList.add('run');t=setTimeout(next,9000)}};
+const openGate=n=>{H.classList.remove('leave');H.classList.add('gate');if(window.lenis)lenis.stop();side(n);mark();if(n===1){G.classList.add('run');t=setTimeout(next,14000)}};
 const swap=v=>{set(v);mark();jump()};
 /* the chosen panel fills the screen, then everything slides on and the page arrives from the right */
 const enter=async(v,b)=>{if(busy)return;busy=true;clearTimeout(t);const Z=$('gz'),E='cubic-bezier(.76,0,.24,1)';
