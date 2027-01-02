@@ -386,6 +386,15 @@ html.gate nav .links{visibility:hidden}html.gate #loader{display:none}
 .gs{list-style:none;margin:0 0 clamp(20px,3.6vh,36px);padding:clamp(14px,2.4vh,22px) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}.gs li{animation:rise .8s var(--ease) .85s both}.gs li:nth-child(2){animation-delay:1s}.gs li:nth-child(3){animation-delay:1.15s}.gs li:nth-child(4){animation-delay:1.3s}
 .gs b{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-.025em;line-height:1.05;color:var(--acc2)}.gs span{color:var(--soft);font-size:15px;line-height:1.35;display:block;margin-top:3px}
 @media(max-width:760px){.gs{grid-template-columns:1fr 1fr}}
+.cn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px 40px;background:#760000;color:#fff;border-radius:18px;padding:clamp(22px,3vw,40px);margin-bottom:44px}
+.cn small{display:block;font-size:15px;font-weight:600;color:#f3d0d0;margin-bottom:8px}.cn h3{font-size:clamp(30px,3.6vw,48px)}.cn p{font-size:17px;max-width:38em;color:#fbeeee}.cn .btns{margin-top:22px}.cn .btn{border-color:#d98a8a;color:#fff}.cn .btn.main{background:#fff;border-color:#fff;color:#760000}.cn :focus-visible{outline-color:#fff}
+.ph3{font-size:clamp(22px,2.4vw,30px);margin-bottom:14px}
+.pos details{border-top:1px solid var(--line)}.pos details:last-child{border-bottom:1px solid var(--line)}
+.pos summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) 190px 20px;gap:4px 20px;align-items:center;min-height:58px;padding:11px 4px}.pos summary::-webkit-details-marker{display:none}
+.pos summary::after{content:"+";color:var(--acc2);font-size:22px;font-weight:600;line-height:1;text-align:right;grid-column:4;grid-row:1}.pos [open] summary::after{content:"–"}
+.pos summary b{font-size:17.5px;font-weight:600;line-height:1.3}.pos summary span{color:var(--acc2);font-weight:600;font-size:15px}.pos summary i{font-style:normal;color:var(--soft);font-size:14.5px}
+.pos details>div{padding:0 4px 18px;max-width:46em}.pos p{color:var(--soft);font-size:16px;margin:0 0 6px}
+@media(max-width:760px){.cn{grid-template-columns:minmax(0,1fr)}.pos summary{grid-template-columns:minmax(0,1fr) 20px}.pos summary>*{grid-column:1}.pos summary::after{grid-column:2;grid-row:1/4}}
 /* my role, per path */
 .ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.ro article{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:clamp(20px,2.6vw,34px)}
 .ro h3{font-size:clamp(28px,3.2vw,42px);margin-bottom:12px}.ro .lead{color:var(--soft);font-size:17px;max-width:36em;margin-bottom:22px}
@@ -547,8 +556,9 @@ html.gate nav .links{visibility:hidden}html.gate #loader{display:none}
 
 <section id="path"><div class="wrap">
 <div class="head"><h2>the <em>path</em>.</h2><span class="num" id="n3"></span></div>
-<div class="now" id="now"></div>
-<div class="folds"><details class="fold"><summary><b id="tlh"></b><span id="tln"></span></summary><div class="fb"><div class="tl" id="tl"></div></div></details></div>
+<div class="cn"><div><small>What I do now</small><h3>Independent consultant</h3></div><div><p>Teams bring me in when projects slip, work piles up, or nobody is sure who owns what. I start with a free call, look at how the team really works, then take on one clear piece: an audit, a new setup, the planning, or running delivery part-time.</p><p>It ends with a plan, workflows and ground rules the team can run without me. I consult alongside the positions below.</p><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Consulting%20intro%20call">Book a free intro call</a><a class="btn" href="#beyond" data-only="software other">See the services</a><a class="btn" href="#hire" data-only="games all">See the services</a></div></div></div>
+<h3 class="ph3">Every position I’ve held</h3>
+<div class="pos" id="pos"></div>
 </div></section>
 
 <section id="method"><div class="wrap">
@@ -778,7 +788,7 @@ const now=[
  {org:'Willzic Productions',t:'Head of Live Operations',d:'Leads live ops across Willzic\u2019s partnered games: updates, events and keeping players coming back.',w:'Current',u:'https://willzic.productions/team',l:'Willzic team page'},
  {org:'Aquartz Studios',t:'Project Manager',d:'Runs project delivery for a Roblox studio building its own games, from prototype to post-launch updates.',w:'Current',u:'https://aquartzstudios.com/#team',l:'Aquartz Studios'},
  {org:'HammerDev',t:'Project Coordinator',d:'Author of the HammerDev Development Program: squads, sprint rhythm, status flow and dependency planning.',w:'Current',u:'https://www.roblox.com/communities/318915049',l:'HammerDev on Roblox'},
- {org:'Noobly Studios',t:'Project Manager',d:'Project management on Escape from Roblox (EFR), the studio\u2019s game, now in beta (about 947K visits).',w:'Roblox studio',u:'https://www.roblox.com/games/131734762450209/EFR',l:'Escape from Roblox'},
+ {org:'Noobly Studios',t:'Project Manager',d:'Project management on Escape from Roblox (EFR), the studio\u2019s game, now in beta (about 947K visits).',w:'Current',u:'https://www.roblox.com/games/131734762450209/EFR',l:'Escape from Roblox'},
  {org:'Smart Construction',t:'Associate Project Manager',d:'Assigned PM for the Odoo ERP implementation and the move of company operations to digital processes.',w:'Sep 2026 to now',u:'#projects',l:'See the project'}
 ];
 const past=[
@@ -789,18 +799,10 @@ const past=[
  ['Jan – Feb 2026','Texas Regional Judge, Business Professionals of America','Scored and coached visual design teams on their branding packages.'],
  ['2024 – 2026','Finance internships, Concrete Plus and Smart Construction','Inventory audits, usage and cost analysis, site logs and cheque tracking.']
 ];
-/* each path leads with its own roles; every other role stays in the fold, so the record is always complete */
-const SC=now.find(r=>r.org==='Smart Construction'),CL=now[0];
-const IBM={org:'IBM',t:'Project Manager Intern',d:past[3][2],w:past[3][0],u:'#projects',l:'See the project',p:past[3]};
-const HPM={org:'Solaria Interactive',t:'Head Project Manager',d:past[0][2],w:past[0][0],u:past[0][3],l:past[0][4],p:past[0]};
-const was=(i,t,org)=>({org,t,d:past[i][2],w:past[i][0],p:past[i]});
-const lead={other:[SC,HPM,was(4,'Texas Regional Judge','Business Professionals of America'),was(5,'Finance internships','Concrete Plus and Smart Construction')],start:[CL,IBM,SC,HPM],software:[IBM,SC],games:now.filter(r=>r!==SC),all:now};
-const drawPath=()=>{const top=lead[view()],rest=[...now.filter(r=>!top.includes(r)).map(r=>[r.w,r.t+', '+r.org,r.d,r.u,r.l]),...past.filter(p=>!top.some(r=>r.p===p))];
-$('now').innerHTML=top.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b><small>${esc(r.w)}</small><details class="mini"><summary>What I ${r.p?'did':'do'}</summary><p>${esc(r.d)}</p>${r.u?`<a class="go" href="${esc(r.u)}"${r.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(r.l)}${r.u[0]==='#'?'':' ↗'}</a>`:''}</details></div>`).join('');
-$('tl').innerHTML=rest.map(([a,b,c,u,l,x])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}<span class="links2">${x?`<button class="letterbtn" type="button">Read the CEO’s recommendation letter</button>`:''}${u?`<a class="go" href="${esc(u)}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(l)}${u[0]==='#'?'':' ↗'}</a>`:''}</span></span></div>`).join('');
-$('tlh').textContent=view()==='all'?'Before that':'All other roles';$('tln').textContent=rest.length+' roles';
-$('n3').innerHTML=view()==='all'||view()==='games'?`<b>${top.length}</b> roles now · ${rest.length} ${view()==='all'?'before':'more'}`:`<b>${now.length+past.length}</b> roles in all`};
-drawPath();onView.push(drawPath);
+/* every position, current first; tap one for what it involved */
+const roles=[...now.map(r=>[r.w,r.t,r.org,r.d,r.u,r.l]),...past.map(([w,n,d,u,l,x])=>{const k=n.indexOf(', ');return [w,n.slice(0,k),n.slice(k+2),d,u,l,x]})];
+$('pos').innerHTML=roles.map(([w,t,o,d,u,l,x])=>`<details><summary><b>${esc(t)}</b><span>${esc(o)}</span><i>${esc(w)}</i></summary><div><p>${esc(d)}</p><span class="links2">${x?`<button class="letterbtn" type="button">Read the CEO’s recommendation letter</button>`:''}${u?`<a class="go" href="${esc(u)}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(l)}${u[0]==='#'?'':' ↗'}</a>`:''}</span></div></details>`).join('');
+$('n3').innerHTML=`<b>${roles.length}</b> positions`;
 const dlg=$('letter');document.addEventListener('click',e=>{if(e.target.closest('.letterbtn')){dlg.showModal();dlg.focus({preventScroll:true})}if(e.target.closest('#closel')||e.target===dlg)dlg.close()});
 
 
@@ -870,7 +872,7 @@ $('handles').addEventListener('click',async e=>{const b=e.target.closest('button
 {const b=$('all');b.addEventListener('click',()=>{const o=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',o);b.textContent=o?'Back to the short version':'Open everything';document.querySelectorAll('details').forEach(d=>d.open=o)})}
 /* scroll reveal */
 {
-const sel='section .intro,.beyo>div,.beyc>article,.beyl,.strip .wrap>div,.offer>div,.qband blockquote,.qband .who,.idx,.method>div,.folds,.obs,.now>div,.tl>div,.pk,#handbook .btns,.handles>div';
+const sel='section .intro,.beyo>div,.beyc>article,.beyl,.strip .wrap>div,.offer>div,.qband blockquote,.qband .who,.idx,.method>div,.folds,.obs,.cn,.pos,.pk,#handbook .btns,.handles>div';
 const els=[...document.querySelectorAll(sel)].filter(e=>e.getBoundingClientRect().top>innerHeight*.9);
 const sib=new Map();els.forEach(e=>{const p=e.parentElement,n=sib.get(p)||0;sib.set(p,n+1);e.style.setProperty('--d',Math.min(n,6)*0.045+'s');e.classList.add('rv')});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -4% 0px',threshold:.02});
