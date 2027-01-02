@@ -151,6 +151,7 @@ addEventListener('blur',()=>N.classList.remove('show'));
 ui();
 /* first-visit hint */
 {const h=$('nph'),hide=()=>{h.classList.remove('on');store('musicHint','1')};
-if(store('musicHint')!=='1'){setTimeout(()=>h.classList.add('on'),1500);setTimeout(hide,10000)}
+const hint=()=>{setTimeout(()=>h.classList.add('on'),1500);setTimeout(hide,10000)};
+if(store('musicHint')!=='1'){if(H.classList.contains('gate'))addEventListener('joeview',hint,{once:true});else hint()}
 D.addEventListener('click',hide)}
 })();
