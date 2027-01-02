@@ -379,11 +379,20 @@ html.gate nav .links{visibility:hidden}html.gate #loader{display:none}
 .trk{display:flex;width:200%;height:100%;transition:transform 1s cubic-bezier(.76,0,.24,1)}.two .trk{transform:translateX(-50%)}
 .gp{width:50%;height:100%;padding-top:62px;overflow-y:auto}.gw{max-width:1240px;min-height:100%;margin:0 auto;padding:clamp(20px,4vh,44px) clamp(16px,4vw,44px);display:flex;flex-direction:column}
 .g1 .gw{justify-content:center}.gl{font-weight:600;margin:0 0 18px;display:flex;gap:4px 14px;flex-wrap:wrap}.gl span{color:var(--soft);font-weight:400}
-.g1 h1{font-size:clamp(52px,11.5vw,168px);letter-spacing:-.035em}.ln{display:block;overflow:hidden;padding:.04em .08em .2em .09em;margin:-.04em -.08em -.1em -.09em}.ln>span{display:block;animation:up 1s var(--ease) .1s both}
+.g1 h1{font-size:clamp(50px,min(9.4vw,17vh),140px);letter-spacing:-.035em}.ln{display:block;overflow:hidden;padding:.04em .08em .2em .09em;margin:-.04em -.08em -.1em -.09em}.ln>span{display:block;animation:up 1s var(--ease) .1s both}
 @keyframes up{from{transform:translateY(110%)}}
-.gb{font-size:clamp(20px,2.5vw,32px);line-height:1.35;max-width:24em;margin:18px 0 34px;animation:rise .8s var(--ease) .55s both}
-#gnext{align-self:flex-start;position:relative;overflow:hidden;min-height:52px;padding:0 26px;animation:rise .8s var(--ease) .8s both}#gnext i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--acc2);transform:scaleX(0);transform-origin:0 50%}
-#gate.run #gnext i{animation:fill 4.2s linear .6s forwards}@keyframes fill{to{transform:none}}
+.gt{font-size:clamp(25px,3.5vw,46px);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:10px 0 0;animation:rise .8s var(--ease) .4s both}.gt span{display:inline-block}.gt i{font-family:"Instrument Serif",serif;font-weight:400;color:var(--acc2)}
+.gb{font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:var(--soft);max-width:36em;margin:14px 0 clamp(18px,3.4vh,32px);animation:rise .8s var(--ease) .6s both}
+.gs{list-style:none;margin:0 0 clamp(20px,3.6vh,36px);padding:clamp(14px,2.4vh,22px) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}.gs li{animation:rise .8s var(--ease) .85s both}.gs li:nth-child(2){animation-delay:1s}.gs li:nth-child(3){animation-delay:1.15s}.gs li:nth-child(4){animation-delay:1.3s}
+.gs b{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-.025em;line-height:1.05;color:var(--acc2)}.gs span{color:var(--soft);font-size:15px;line-height:1.35;display:block;margin-top:3px}
+@media(max-width:760px){.gs{grid-template-columns:1fr 1fr}}
+/* my role, per path */
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}.ro article{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:clamp(20px,2.6vw,34px)}
+.ro h3{font-size:clamp(28px,3.2vw,42px);margin-bottom:12px}.ro .lead{color:var(--soft);font-size:17px;max-width:36em;margin-bottom:22px}
+.ro .cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px 34px}.ro .cs>div>b{display:block;font-size:15px;color:var(--acc2);margin-bottom:6px}
+.ro ul{list-style:none;margin:0;padding:0}.ro li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.4}.ro li small{display:block;color:var(--soft);font-size:14px}
+#gnext{align-self:flex-start;position:relative;overflow:hidden;min-height:52px;padding:0 26px;animation:rise .8s var(--ease) 1.45s both}#gnext i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--acc2);transform:scaleX(0);transform-origin:0 50%}
+#gate.run #gnext i{animation:fill 13.4s linear .6s forwards}@keyframes fill{to{transform:none}}
 .gh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:clamp(16px,3vh,32px)}.gh h2{font-size:clamp(27px,5vw,64px);margin:0;outline:none}.gh em{display:inline-block}#gback{flex:none;min-height:44px;font-size:14.5px;padding:0 16px}
 .gc{flex:1;display:flex;gap:14px;min-height:300px}
 .gc button{flex:1 1 0;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px;text-align:left;white-space:normal;border-radius:18px;padding:clamp(20px,2.4vw,34px);background:var(--bg2);position:relative;transition:flex-grow .55s var(--ease),background-color .3s,color .3s,border-color .3s}
@@ -394,7 +403,7 @@ html.gate nav .links{visibility:hidden}html.gate #loader{display:none}
 @media(hover:hover){.gc button:hover{background:var(--acc);border-color:var(--acc);color:#fff;flex-grow:1.35}.gc button:hover :is(span,em),.gc button:hover::after{color:#f6dcdc}.gc button:hover::after{translate:5px 0}}
 .ga{align-self:flex-start;border:0;padding:0 2px;margin-top:10px;font-size:15px;font-weight:500;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
 .gz{position:absolute;inset:0;background:#760000;color:#fff;display:grid;place-items:center;visibility:hidden;text-align:center;padding:20px}.gz b{font-size:clamp(44px,8.5vw,124px);font-weight:600;letter-spacing:-.03em;line-height:1}.gz em{color:#fff}
-@media(max-width:760px){.gc{flex-direction:column;gap:10px;min-height:0}.gc button{flex:1 0 auto;min-height:116px;padding:18px 56px 18px 18px;gap:6px;justify-content:center}.gc b em{display:inline}.gc b{font-size:27px}.gc span{font-size:15px}.gc button::after{top:50%;margin-top:-14px}.ga{margin-bottom:54px}}
+@media(max-width:760px){.gc{flex-direction:column;gap:10px;min-height:0}.gc button{flex:1 0 auto;min-height:116px;padding:18px 56px 18px 18px;gap:6px;justify-content:center}.gc b em{display:inline}.gc b{font-size:27px}.gc span{font-size:15px}.gc button::after{top:50%;margin-top:-14px}.ga{margin-bottom:54px}.g1 .gw{padding-bottom:70px}}
 @media(prefers-reduced-motion:reduce){.trk{transition:none}.ln>span{animation:none}.gp{transition:opacity .4s}#gate:not(.two) .g2,.two .g1{opacity:0}}
 @media(max-width:640px){#vbar{left:12px;bottom:13px;transform:translate(0,90px)}#vbar.on{transform:none}#vbar button{padding:0 12px;font-size:13.5px}#vbar i,#vbar .ba{display:none}}
 @media(max-width:460px){.pick .two{grid-template-columns:minmax(0,1fr);gap:8px}.pick .two button{padding:13px 16px}}
@@ -410,13 +419,15 @@ html.gate nav .links{visibility:hidden}html.gate #loader{display:none}
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#projects" data-only="software games all other">Projects</a><a href="#sdlc" data-only="software">Lifecycle</a><a href="#hire" data-only="games all">Services</a><a href="#beyond" data-only="software other">Services</a><a href="#beyond" data-only="all">Beyond games</a><a href="#structure" data-only="games all">Structure</a><a href="#work" data-only="software games all other">Work<sup id="wkn">12</sup></a><a href="method/">Method</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
+<div class="links"><a href="#role" data-only="software games all other">Role</a><a href="#projects" data-only="software games all other">Projects</a><a href="#sdlc" data-only="software">Lifecycle</a><a href="#hire" data-only="games all">Services</a><a href="#beyond" data-only="software other">Services</a><a href="#beyond" data-only="all">Beyond games</a><a href="#structure" data-only="games all">Structure</a><a href="#work" data-only="software games all other">Work<sup id="wkn">12</sup></a><a href="method/">Method</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
 </div></nav>
 
 <div id="gate" role="region" aria-label="Welcome"><div class="trk">
 <div class="gp g1" id="g1"><div class="gw"><p class="gl">Yousef Elyan <span>Cairo, Egypt · remote worldwide</span></p>
 <h1><span class="ln"><span>hello, i'm <em>joe</em>.</span></span></h1>
-<p class="gb">I run projects from requirements to release, for software teams, game studios and businesses.</p>
+<p class="gt"><span>Technical Project Manager</span> <span><i>&amp;</i> Game Producer</span></p>
+<p class="gb">I built Solaria Interactive’s project management department from zero, led a 50-person product team at IBM, and now direct game production at Clover Systems.</p>
+<ul class="gs"><li><b>2+ years</b><span>running projects and production</span></li><li><b>160+</b><span>people have worked under me</span></li><li><b>15+</b><span>projects delivered at Solaria</span></li><li><b>50</b><span>people on my IBM product team</span></li></ul>
 <button type="button" id="gnext">Continue →<i aria-hidden="true"></i></button></div></div>
 <div class="gp g2" id="g2"><div class="gw"><div class="gh"><h2 tabindex="-1" id="gq">What are you <em>here for</em>?</h2><button type="button" id="gback">← Back</button></div>
 <div class="gc"><button type="button" data-enter="software"><b>Software <em>Development</em></b><span>The full SDLC, from requirements to release. IBM, Limewize, Odoo ERP.</span></button><button type="button" data-enter="games"><b>Game <em>Production</em></b><span>Studio production, audits and live operations.</span></button><button type="button" data-enter="other"><b>Other <em>Projects</em></b><span>ERP rollout, project offices, handbooks and automation.</span></button></div>
@@ -425,7 +436,7 @@ html.gate nav .links{visibility:hidden}html.gate #loader{display:none}
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
 <div>
-<div class="label"><b data-only="start all">Project Management &amp; Production Consulting</b><b data-only="software">Software Project Management Consulting</b><b data-only="other">Operations &amp; Project Management Consulting</b><b data-only="games">Game Production &amp; Project Management Consulting</b><span>Cairo, Egypt · remote worldwide</span></div>
+<div class="label"><b data-only="start all">Technical Project Manager &amp; Game Producer</b><b data-only="software">Technical Project Manager, software development</b><b data-only="other">Technical Project Manager, operations and systems</b><b data-only="games">Game Producer &amp; Technical Project Manager</b><span>Cairo, Egypt · remote worldwide</span></div>
 <h1><span data-only="start all">hello, i'm <em>joe</em>.</span><span data-only="software">software <em>development</em>.</span><span data-only="games">game <em>production</em>.</span><span data-only="other">other <em>projects</em>.</span></h1>
 <div class="roles-line">i run <button id="rw" aria-live="off">projects</button><small>tap to change</small></div>
 <p class="slogan" data-only="games">Enterprise-grade production. <span>Indie-speed delivery.</span></p><p class="slogan" data-only="start software all other">One source of truth. <span>Dependencies planned ahead.</span></p>
@@ -455,6 +466,15 @@ html.gate nav .links{visibility:hidden}html.gate #loader{display:none}
 <div data-only="software other"><strong>3</strong><span>project management course certificates</span></div>
 <div><strong>160+</strong><span>people who have worked under me<i data-only="games all" style="font-style:normal">, from IBM to the studios I run</i></span></div>
 </div></div>
+<section id="role" data-only="software games all other"><div class="wrap">
+<div class="head"><h2>my <em>role</em>.</h2></div>
+<div class="ro">
+<article data-only="software"><h3>Technical Project Manager</h3><p class="lead">I take a software project from requirements to release, and keep everyone working from one backlog.</p><div class="cs"><div><b>What I do</b><ul><li>Turn requirements into user stories with acceptance criteria</li><li>Plan sprints, and dependencies across database, API and front end</li><li>Keep the backlog, risks and status visible to everyone</li><li>Follow the work daily until it’s released</li></ul></div><div><b>Where I’ve done it</b><ul><li>IBM<small>Project Manager Intern, 50-person e-commerce team</small></li><li>Limewize<small>Project Manager, online learning platform</small></li><li>Smart Construction<small>Associate Project Manager, Odoo ERP rollout</small></li></ul></div></div></article>
+<article data-only="games all"><h3>Game Producer</h3><p class="lead">I own what gets built, by whom and by when, from the first concept to live operations.</p><div class="cs"><div><b>What I do</b><ul><li>Take a concept to a sprint-ready plan</li><li>Hold the roadmap, staffing and cost across titles</li><li>Route art, animation, sound and UI to the right artist</li><li>Run launches, updates and live operations</li></ul></div><div><b>Where I’ve done it</b><ul><li>Clover Systems<small>Director of Game Production &amp; Design</small></li><li>Willzic Productions<small>Head of Live Operations</small></li><li>Solaria Interactive<small>Head of Development, until Dec 2026</small></li></ul></div></div></article>
+<article data-only="games"><h3>Technical Project Manager</h3><p class="lead">I run delivery for the studio: the backlog, the sprints and the people who depend on each other.</p><div class="cs"><div><b>What I do</b><ul><li>Plan sprints and keep the backlog honest</li><li>Raise art, audio and UI dependencies a sprint ahead</li><li>Track risks, decisions and status for the owners</li><li>Build project management teams and train them</li></ul></div><div><b>Where I’ve done it</b><ul><li>Solaria Interactive<small>Head Project Manager, until Dec 2026</small></li><li>Noobly Studios<small>Project Manager, Escape from Roblox</small></li><li>HammerDev<small>Project Coordinator, wrote its development program</small></li></ul></div></div></article>
+<article data-only="all"><h3>Technical Project Manager</h3><p class="lead">I take a project from requirements to release, and keep everyone working from one backlog.</p><div class="cs"><div><b>What I do</b><ul><li>Turn requirements into user stories with acceptance criteria</li><li>Plan sprints and dependencies across teams</li><li>Keep the backlog, risks and status visible to everyone</li><li>Build project management teams and train them</li></ul></div><div><b>Where I’ve done it</b><ul><li>Solaria Interactive<small>Head Project Manager, until Dec 2026</small></li><li>IBM<small>Project Manager Intern, 50-person team</small></li><li>Smart Construction<small>Associate Project Manager, Odoo ERP rollout</small></li></ul></div></div></article>
+<article data-only="other"><h3>Technical Project Manager</h3><p class="lead">I set up how projects are run, and roll out the systems a company runs on.</p><div class="cs"><div><b>What I do</b><ul><li>Build a project management function from zero</li><li>Write the handbooks, workflows and standards</li><li>Roll out tools such as Jira and Odoo ERP</li><li>Train the people who run it afterwards</li></ul></div><div><b>Where I’ve done it</b><ul><li>Smart Construction<small>Associate Project Manager, Odoo ERP rollout</small></li><li>Solaria Interactive<small>Head Project Manager, until Dec 2026</small></li></ul></div></div></article>
+</div></div></section>
 <section id="projects" data-only="software games all other"><div class="wrap">
 <div class="head"><h2>the <em>projects</em>.</h2><span class="num" id="n0"></span></div>
 <div class="pg2 sw" data-only="software all"><div class="pgh"><h3>Software development</h3></div><div class="pgrid" id="pjs"></div>
@@ -945,9 +965,10 @@ window.joeView={get:view,reveal};
 
 /* the opening: brief, then sideways to the choices */
 let t=null,busy=false;
+const atEnd=()=>{const p=$('g1');return p.scrollTop+p.clientHeight>=p.scrollHeight-4};/* small phones: let the brief scroll before it slides */
 const side=n=>{clearTimeout(t);G.classList.remove('run');G.classList.toggle('two',n===2);$('g1').inert=n===2;$('g2').inert=n===1};
 const next=()=>{if(G.classList.contains('two'))return;side(2);setTimeout(()=>$('gq').focus({preventScroll:true}),reduce?50:900)};
-const openGate=n=>{H.classList.remove('leave');H.classList.add('gate');if(window.lenis)lenis.stop();side(n);mark();if(n===1){G.classList.add('run');t=setTimeout(next,4800)}};
+const openGate=n=>{H.classList.remove('leave');H.classList.add('gate');if(window.lenis)lenis.stop();side(n);mark();if(n===1){G.classList.add('run');t=setTimeout(next,14000)}};
 const swap=v=>{set(v);mark();jump()};
 /* the chosen panel fills the screen, then everything slides on and the page arrives from the right */
 const enter=async(v,b)=>{if(busy)return;busy=true;clearTimeout(t);const Z=$('gz'),E='cubic-bezier(.76,0,.24,1)';
@@ -961,9 +982,9 @@ const enter=async(v,b)=>{if(busy)return;busy=true;clearTimeout(t);const Z=$('gz'
  const g=G.animate({transform:['none','translateX(-100%)']},{...o,fill:'both'});await g.finished.catch(()=>{});done();g.cancel()};
 $('gnext').addEventListener('click',next);$('gback').addEventListener('click',()=>{side(1);$('gnext').focus({preventScroll:true})});
 G.addEventListener('click',e=>{const b=e.target.closest('[data-enter]');if(b)enter(b.dataset.enter,b)});
-addEventListener('wheel',e=>{if(!busy&&H.classList.contains('gate')&&Math.abs(e.deltaY)+Math.abs(e.deltaX)>12&&e.deltaY+e.deltaX>0)next()},{passive:true});
-let sx=null,sy=0;G.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-G.addEventListener('touchend',e=>{if(sx===null||busy)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?next():side(1);else if(dy<-45)next()},{passive:true});
+addEventListener('wheel',e=>{if(!busy&&H.classList.contains('gate')&&Math.abs(e.deltaY)+Math.abs(e.deltaX)>12&&e.deltaY+e.deltaX>0&&atEnd())next()},{passive:true});
+let sx=null,sy=0,end=true;G.addEventListener('touchstart',e=>{end=atEnd();sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+G.addEventListener('touchend',e=>{if(sx===null||busy)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?next():side(1);else if(dy<-45&&end)next()},{passive:true});
 document.addEventListener('keydown',e=>{if(!H.classList.contains('gate')||busy)return;if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')side(1)});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){e.preventDefault();if(b.dataset.pick!==view()){url(b.dataset.pick,'',true);swap(b.dataset.pick);if(!reduce)document.querySelectorAll('header,.strip').forEach(x=>x.animate({transform:['translateX(40vw)','none'],opacity:[0,1]},{duration:650,easing:'cubic-bezier(.22,1,.36,1)'}))}return}
