@@ -78,13 +78,15 @@ if(host)return; /* a page inside the layer leaves the player and the curtain to 
 
 /* ---------- page to page ---------- */
 const C=document.createElement('div');C.id='curtain';C.setAttribute('aria-hidden','true');C.innerHTML='<span><b></b></span>';document.body.append(C);
-const NAMES={'':'joe.','method/':'my method.','pitch/':'the pitch.','#hire':'the services.','#work':'the work.','#path':'the path.','#structure':'the structure.','#beyond':'beyond games.','#handbook':'the playbook.','#contact':'say hi.'};
+const NAMES={'':'joe.','method/':'my method.','pitch/':'the pitch.','#hire':'the services.','#work':'the work.','#path':'the path.','#structure':'the structure.','#beyond':'the services.','#handbook':'the playbook.','#contact':'say hi.'};
 const HOME=clean(location),TITLE=document.title;
 let at=HOME,layer=null,busy=false,next=null;
 const label=u=>(u.hash&&NAMES[u.hash])||NAMES[clean(u).slice(ROOT.pathname.length)]||'joe.';
 const below=on=>{[...document.body.children].forEach(x=>{if(x!==layer&&x!==C&&x.id!=='np'&&x.id!=='sp'&&x.tagName!=='SCRIPT'&&x.tagName!=='DIALOG')x.inert=on});H.classList.toggle('staged',on);if(window.lenis)on?lenis.stop():lenis.start()};
 const stage=window.joeStage={async go(href,push=true){
- const u=new URL(href);
+ const u=new URL(href);const V=window.joeView;
+ /* back to the home page: keep the visitor's path in the address */
+ if(push&&V&&clean(u)===HOME&&!u.search&&V.get()!=='start')u.search='?for='+V.get();
  if(busy){next=[href,push];return}busy=true;
  try{
   C.querySelector('b').textContent=label(u);C.className='';C.getBoundingClientRect();C.className='in';
@@ -92,7 +94,7 @@ const stage=window.joeStage={async go(href,push=true){
   if(clean(u)===HOME){
    await closed;if(push)history.pushState(null,'',u.href);
    if(layer){layer.remove();layer=null}below(false);document.title=TITLE;
-   if(push){const t=u.hash&&document.querySelector(u.hash);const y=t?t.getBoundingClientRect().top+scrollY:0;if(window.lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'})}
+   if(push){if(V)V.reveal(u.hash);const t=u.hash&&document.querySelector(u.hash);const y=t?t.getBoundingClientRect().top+scrollY:0;if(window.lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo({top:y,behavior:'instant'})}
   }else{
    const f=document.createElement('iframe');f.id='stage-layer';f.title='Page';
    const loaded=new Promise((ok,no)=>{f.onload=ok;f.onerror=no;setTimeout(no,9000)});
@@ -149,6 +151,7 @@ addEventListener('blur',()=>N.classList.remove('show'));
 ui();
 /* first-visit hint */
 {const h=$('nph'),hide=()=>{h.classList.remove('on');store('musicHint','1')};
-if(store('musicHint')!=='1'){setTimeout(()=>h.classList.add('on'),1500);setTimeout(hide,10000)}
+const hint=()=>{setTimeout(()=>h.classList.add('on'),1500);setTimeout(hide,10000)};
+if(store('musicHint')!=='1'){if(H.classList.contains('gate'))addEventListener('joeview',hint,{once:true});else hint()}
 D.addEventListener('click',hide)}
 })();
