@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-view="start">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>joe. · Yousef Elyan</title>
-<meta name="claude:search" content="A light, minimal one-page personal portfolio for a game production director and project management consultant. Visitors read a playful lowercase intro, click through an interactive sprint board, open illustrated software and game projects, browse case studies one at a time with a spec panel, scan a dated experience timeline, see a three-step way to work together and copy contact links. Warm cream background, near-black text, deep crimson (#760000) accent. Also called a resume site, CV page or personal homepage.">
+<meta name="claude:search" content="A light, minimal one-page personal portfolio for a game production director and project management consultant. Visitors read a short neutral brief, choose Software Development or Game Production to see only that side, click through an interactive sprint board, open illustrated software and game projects, browse case studies one at a time with a spec panel, scan a dated experience timeline, see a three-step way to work together and copy contact links. Warm cream background, near-black text, deep crimson (#760000) accent. Also called a resume site, CV page or personal homepage.">
 <meta name="description" content="Enterprise-grade production. Indie-speed delivery. Yousef Elyan (Joe): game production and project management consulting for game studios. Studio audits, production setup, pre-production planning, structure and workflows, fractional producer, launch and live ops.">
 <meta name="theme-color" content="#f6f1e9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,6 +17,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="joe.">
 <meta property="og:url" content="https://y-elyan.github.io/">
 <meta name="twitter:card" content="summary_large_image">
+<script>/* which visitor this is for: ?for=software, games or all; start is the neutral opening */{const v=new URLSearchParams(location.search).get("for");if(["software","games","all"].includes(v))document.documentElement.dataset.view=v}</script>
 <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,7 +285,7 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 .row2{margin-top:30px}.row2>p{margin:0 0 12px;font-weight:600}
 .certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 .certs button{display:block;min-height:0;padding:0;border:0;border-radius:10px;background:none;text-align:left}
-.certs img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}.certs button:hover img{border-color:var(--acc2)}
+.certs img{display:block;width:100%;height:auto;aspect-ratio:1400/1082;border:1px solid var(--line);border-radius:10px}.certs button:hover img{border-color:var(--acc2)}
 .certs span{display:block;margin-top:7px;color:var(--soft);font-size:13.5px;font-weight:500;line-height:1.3}
 .how2{display:grid;gap:18px;margin:6px 0 44px}
 .how2 figure{margin:0;min-width:0;padding:22px;background:var(--bg2);border:1px solid var(--line);border-radius:18px}
@@ -322,7 +323,7 @@ dialog#letter[open]::backdrop,dialog#mailbox[open]::backdrop{background-color:va
 .sy b{display:block;color:var(--acc2);font-size:14.5px;font-weight:600;margin-bottom:5px}.sy span{display:block;font-size:13px;line-height:1.3;padding:3px 0 3px 9px;border-left:1.5px solid var(--line)}
 @media(max-width:759px){.wbs{gap:16px}.wbs .rt::after{height:16px}.sy span:last-child{display:none}}
 @media(min-width:760px){.sy{grid-template-columns:repeat(5,minmax(0,1fr))}.sh .z.bl:has(.wbs){padding:16px 70px 16px 28px}}
-.num{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bl .num{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .num li{counter-increment:n;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px 6px 7px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:14px;font-weight:500;line-height:1.2}
 .num li::before{content:counter(n);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--acc);color:#fff;font-weight:600}
 .days{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -362,25 +363,47 @@ dialog#pjd::backdrop{background-color:rgba(0,0,0,0);transition:background-color 
 .gm .pj:nth-child(2) .im>img,.gm .pj:nth-child(3) .im>img{position:absolute;inset:0}
 .certs{max-width:620px}}
 </style>
+<style>
+/* paths: data-only lists the views an element belongs to (start, software, games, all) */
+[data-view=start] [data-only]:not([data-only~=start]),[data-view=software] [data-only]:not([data-only~=software]),[data-view=games] [data-only]:not([data-only~=games]),[data-view=all] [data-only]:not([data-only~=all]){display:none!important}
+header{padding-top:clamp(28px,4vw,56px)}h1{font-size:clamp(48px,6.4vw,92px)}
+.pick{margin:26px 0}.pick>b{display:block;font-size:17px;font-weight:600;margin-bottom:10px}
+.pick .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick .two button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;padding:16px 18px;border-radius:14px;background:var(--bg2);border-color:var(--line);line-height:1.35;transition:border-color .2s,translate .3s var(--ease)}
+.pick .two b{font-size:19px;font-weight:600;letter-spacing:-.01em}.pick .two b::after{content:" →";color:var(--acc2)}
+.pick .two span{color:var(--soft);font-weight:400;font-size:14.5px}
+.pick .two button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.pick .two button[aria-pressed=true] span{color:#f3d0d0}.pick .two button[aria-pressed=true] b::after{content:" ✓";color:#fff}
+.pick .allp{border:0;padding:0 2px;min-height:44px;font-size:14.5px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}.pick .allp[aria-pressed=true]{color:var(--ink)}
+#vbar{position:fixed;left:50%;bottom:18px;z-index:9;display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);box-shadow:0 10px 28px rgba(0,0,0,.18);transform:translate(-50%,90px);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+#vbar.on{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+#vbar button{border:0;gap:0;min-height:44px;padding:0 16px;font-size:14px;color:var(--soft);white-space:nowrap}#vbar button[aria-pressed=true]{background:var(--acc);color:#fff}#vbar i{font-style:normal}
+footer{padding-bottom:88px}
+@media(max-width:640px){#vbar{left:12px;bottom:13px;transform:translate(0,90px)}#vbar.on{transform:none}#vbar button{padding:0 12px;font-size:13.5px}#vbar i{display:none}}
+@media(max-width:460px){.pick .two{grid-template-columns:minmax(0,1fr);gap:8px}.pick .two button{padding:13px 16px}}
+.lw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.lw .ps{display:flex;flex-direction:column;background:var(--card)}.lw .ps img{aspect-ratio:1/1.05;object-fit:cover;object-position:left top}.lw span{padding:8px 12px;font-size:14px;font-weight:500;color:var(--ink);line-height:1.35}
+@media(max-width:759px){.lw{grid-template-columns:1fr 1fr;gap:12px}}
+#lwbs .pipe{max-width:760px;margin:0 auto}
+</style>
 <link rel="stylesheet" href="stage.css?v=20261223c">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to content</a>
-<div id="loader" aria-hidden="true"><div>studio loading. <b id="pct">0%</b><small>Planning sprint…</small></div></div>
+<div id="loader" aria-hidden="true"><div>loading. <b id="pct">0%</b><small>Planning sprint…</small></div></div>
 
 <nav><div class="wrap">
 <a class="logo" href="#top">joe<span>.</span></a>
-<div class="links"><a href="#projects">Projects</a><a href="#hire">Services</a><a href="#beyond">Beyond games</a><a href="#structure">Structure</a><a href="#work">Work<sup>12</sup></a><a href="method/">Method</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
+<div class="links"><a href="#projects" data-pick="software" data-only="start">Software Development</a><a href="#projects" data-pick="games" data-only="start">Game Production</a><a href="#projects" data-only="software games all">Projects</a><a href="#sdlc" data-only="software">Lifecycle</a><a href="#hire" data-only="games all">Services</a><a href="#beyond" data-only="software">Services</a><a href="#beyond" data-only="all">Beyond games</a><a href="#structure" data-only="games all">Structure</a><a href="#work" data-only="software games all">Work<sup id="wkn">12</sup></a><a href="method/">Method</a><a href="#path">Experience</a><a href="#contact">Contact</a></div><button class="theme" id="theme" type="button" aria-label="Switch to dark mode">☾</button>
 </div></nav>
 
 <header id="top"><div class="glow" id="glow" aria-hidden="true"></div><div class="wrap">
 <div>
-<div class="label"><b>Game Production &amp; Project Management Consulting</b><span>Cairo, Egypt · remote worldwide</span></div>
+<div class="label"><b data-only="start all">Project Management &amp; Production Consulting</b><b data-only="software">Software Project Management Consulting</b><b data-only="games">Game Production &amp; Project Management Consulting</b><span>Cairo, Egypt · remote worldwide</span></div>
 <h1>hello, i'm <em>joe</em>.</h1>
-<div class="roles-line">i run <button id="rw" aria-live="polite">production</button><small>tap to change</small></div>
-<p class="slogan">Enterprise-grade production. <span>Indie-speed delivery.</span></p>
-<p class="sub">Yousef Elyan. <strong>Production, design and project management in one seat.</strong></p><details class="mini"><summary>What that gives you</summary><p>What the best industries run on, brought to your studio. I bring what no studio has brought you before: three seats in one, so your team ships on clean ground rules.</p></details>
-<div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See the services</a><a class="btn" href="services.pdf" target="_blank" rel="noopener">Download profile (PDF)</a></div>
+<div class="roles-line">i run <button id="rw" aria-live="off">projects</button><small>tap to change</small></div>
+<p class="slogan" data-only="games">Enterprise-grade production. <span>Indie-speed delivery.</span></p><p class="slogan" data-only="start software all">One source of truth. <span>Dependencies planned ahead.</span></p>
+<p class="sub">Yousef Elyan. <strong><span data-only="games">Production, design and project management in one seat.</span><span data-only="start all">Project management for any team that has to ship on time.</span><span data-only="software">Software projects run from requirements to release.</span></strong></p><details class="mini" data-only="games"><summary>What that gives you</summary><p>What the best industries run on, brought to your studio. I bring what no studio has brought you before: three seats in one, so your team ships on clean ground rules.</p></details>
+<div class="pick" id="pick" role="group" aria-label="Choose what to see"><b>What are you here for?</b><div class="two"><button type="button" data-pick="software" aria-pressed="false"><b>Software Development</b><span>The full SDLC, requirements to release: IBM, Limewize, Odoo ERP</span></button><button type="button" data-pick="games" aria-pressed="false"><b>Game Production</b><span>Studio production, audits and live operations</span></button></div><button class="allp" type="button" data-pick="all" aria-pressed="false">Show all work</button></div>
+<div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire" data-only="games all">See the services</a><a class="btn" href="#beyond" data-only="software">See the services</a><a class="btn" href="https://www.linkedin.com/in/yousefelyan" target="_blank" rel="noopener" data-only="start software">LinkedIn ↗</a><a class="btn" data-only="games all" href="services.pdf" target="_blank" rel="noopener">Download profile (PDF)</a></div>
 </div>
 <div class="board" aria-label="Interactive sample sprint board">
 <div class="bar"><b>sprint 3 · try it: drag or tap cards</b><span id="day">Day 1 of 5</span></div>
@@ -396,24 +419,35 @@ dialog#pjd::backdrop{background-color:rgba(0,0,0,0);transition:background-color 
 </div></header>
 
 <div class="strip"><div class="wrap">
-<div><strong>2+ yrs</strong><span>running production and project management for game studios</span></div>
-<div><strong>60–100+</strong><span>contributors coordinated across concurrent titles</span></div>
-<div><strong>15+</strong><span>projects delivered at Solaria Interactive</span></div>
-<div><strong>160+</strong><span>people who have worked under me, from IBM to the studios I run</span></div>
+<div data-only="games"><strong>2+ yrs</strong><span>running production and project management for game studios</span></div>
+<div data-only="start all"><strong>2+ yrs</strong><span>running projects and production teams</span></div>
+<div data-only="software"><strong>50</strong><span>people on the team behind IBM’s internship e-commerce app</span></div>
+<div data-only="start games all"><strong>60–100+</strong><span>contributors coordinated across concurrent projects</span></div>
+<div data-only="software"><strong>3</strong><span>software projects: e-commerce, online learning and ERP</span></div>
+<div data-only="start games all"><strong>15+</strong><span>projects delivered at Solaria Interactive</span></div>
+<div data-only="software"><strong>3</strong><span>project management course certificates</span></div>
+<div><strong>160+</strong><span>people who have worked under me<i data-only="games all" style="font-style:normal">, from IBM to the studios I run</i></span></div>
 </div></div>
-<section id="projects"><div class="wrap">
+<section id="projects" data-only="software games all"><div class="wrap">
 <div class="head"><h2>the <em>projects</em>.</h2><span class="num" id="n0"></span></div>
-<div class="pg2 sw"><div class="pgh"><h3>Software</h3></div><div class="pgrid" id="pjs"></div>
+<div class="pg2 sw" data-only="software all"><div class="pgh"><h3>Software development</h3></div><div class="pgrid" id="pjs"></div>
 <div class="row2"><p>Course certificates</p><div class="certs" id="certs"></div></div></div>
-<div class="pg2 gm"><div class="pgh"><h3>Games</h3></div><div class="pgrid" id="pjg"></div>
+<div class="pg2 gm" data-only="games all"><div class="pgh"><h3>Game production</h3></div><div class="pgrid" id="pjg"></div>
 <div class="row2"><p>Live operations at Willzic Productions</p><div class="svc" id="pjl"></div></div></div>
-<div class="pg2 pf"><div class="pgh"><h3>Handbooks and boards</h3></div><div id="pf"></div></div>
+<div class="pg2 pf" data-only="games all"><div class="pgh"><h3>Handbooks and boards</h3></div><div id="pf"></div></div>
+<div class="pg2" data-only="software"><div class="pgh"><h3>Diagrams and board from Limewize</h3></div><div class="lw" id="lw"></div></div>
 </div></section>
-<div class="wrap offer"><div><small>Start here</small><h3>A production audit, in 1 to 2 weeks</h3><p>Your top five risks and a 30-day fix plan.</p><details class="mini"><summary>How it works</summary><p>I score how your studio plans, tracks and ships against 40 checks, then hand back the top five risks and a 30-day fix plan your team can run without me. Scope and fee are agreed together on a free intro call.</p></details></div><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See all six packages</a></div></div>
+<section id="sdlc" data-only="software"><div class="wrap">
+<div class="head"><h2>the <em>lifecycle</em>.</h2><span class="num"><b>6</b> stages</span></div>
+<p class="intro">How I take a software project through the SDLC, and what each stage leaves behind.</p>
+<div class="how2"><figure><ol class="cyc"><li><b>Requirements</b><span>User stories with acceptance criteria</span></li><li><b>Design</b><span>High-level architecture and screen flows</span></li><li><b>Planning</b><span>Tasks, dependencies and a sprint plan</span></li><li><b>Development</b><span>Sprints with daily progress per task</span></li><li><b>Testing</b><span>Checked against the acceptance criteria</span></li><li><b>Release</b><span>Demo, handover and feedback</span></li></ol></figure>
+<figure><figcaption><b>How a module is broken down</b><span>The structure I drew for Limewize.</span></figcaption><div id="lwbs"></div></figure></div>
+</div></section>
+<div class="wrap offer" data-only="games all"><div><small>Start here</small><h3>A production audit, in 1 to 2 weeks</h3><p>Your top five risks and a 30-day fix plan.</p><details class="mini"><summary>How it works</summary><p>I score how your studio plans, tracks and ships against 40 checks, then hand back the top five risks and a 30-day fix plan your team can run without me. Scope and fee are agreed together on a free intro call.</p></details></div><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Intro%20call">Book a free intro call</a><a class="btn" href="#hire">See all six packages</a></div></div>
 
-<div class="wrap allbar"><span>This is the short version. Tap any <i>+</i> for the detail.</span><button id="all" type="button" aria-pressed="false">Open everything</button></div>
+<div class="wrap allbar" data-only="software games all"><span>This is the short version. Tap any <i>+</i> for the detail.</span><button id="all" type="button" aria-pressed="false">Open everything</button></div>
 
-<section id="hire"><div class="wrap">
+<section id="hire" data-only="games all"><div class="wrap">
 <div class="head"><h2>the <em>services</em>.</h2><span class="num" id="n5"></span></div>
 <p class="intro">I help game studios ship on time by running, fixing or setting up their production. Mostly teams of 5 to 60 on Roblox, mobile or PC. Not a game studio? See <a href="#beyond">beyond games</a>.</p>
 <div class="pk"><div class="pktabs" role="tablist" id="pktabs"></div><div class="pkpanel" id="pkpanel" role="tabpanel"></div></div>
@@ -428,26 +462,26 @@ dialog#pjd::backdrop{background-color:rgba(0,0,0,0);transition:background-color 
 <details class="fold"><summary><b>Take it with you</b><span>3 PDFs</span></summary><div class="fb"><div class="docs" id="docs"></div></div></details>
 </div></div></section>
 
-<section id="beyond" class="bey"><div class="wrap">
-<div class="head"><h2>beyond <em>games</em>.</h2><a class="go" href="#projects">See the software projects</a></div>
-<p class="intro">Not a game studio? I also take on project management for any team that has to ship on time.</p><details class="mini"><summary>What that covers</summary><p>Setting up how projects are run, keeping delivery on track, and rolling out the tools that hold it together.</p></details>
+<section id="beyond" class="bey" data-only="software all"><div class="wrap">
+<div class="head"><h2><span data-only="all">beyond <em>games</em>.</span><span data-only="software">the <em>services</em>.</span></h2><a class="go" data-only="all" href="#projects">See the software projects</a></div>
+<p class="intro"><span data-only="all">Not a game studio? I also take on project management for any team that has to ship on time.</span><span data-only="software">I take on project management for any team that has to ship on time.</span></p><details class="mini"><summary>What that covers</summary><p>Setting up how projects are run, keeping delivery on track, and rolling out the tools that hold it together.</p></details>
 <div class="beyo">
 <div><details class="mini"><summary><b>PMO and process setup</b></summary><p>A project management function built from zero: structure, roles, workflows, templates and standards, plus training for the people who run it.</p></details></div>
 <div><details class="mini"><summary><b>Delivery and governance</b></summary><p>Sprint and milestone plans, reporting lines, status reporting to owners and stakeholders, and requirements kept visible to everyone.</p></details></div>
 <div><details class="mini"><summary><b>Risks and dependencies</b></summary><p>Dependencies mapped across teams before work starts, blockers removed early, and conflicts resolved before they cost a deadline.</p></details></div>
 <div><details class="mini"><summary><b>Systems and tool rollouts</b></summary><p>ERP implementation, Jira setup and automation, and moving manual operations onto digital processes, with cost tracking and documentation kept up.</p></details></div>
 </div>
-<div class="beyl"><p>The method doesn’t change between a game and a business: <em>one source of truth</em> for the work, dependencies planned ahead, and acceptance criteria on every task. Only the vocabulary does.</p><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Project%20management%20intro%20call">Book a free intro call</a><a class="btn" href="https://www.linkedin.com/in/yousefelyan" target="_blank" rel="noopener">Full history on LinkedIn ↗</a></div></div>
+<div class="beyl"><p data-only="all">The method doesn’t change between a game and a business: <em>one source of truth</em> for the work, dependencies planned ahead, and acceptance criteria on every task. Only the vocabulary does.</p><p data-only="software">Every project runs on <em>one source of truth</em> for the work, dependencies planned ahead, and acceptance criteria on every task.</p><div class="btns"><a class="btn main" href="mailto:yousefelyan411@gmail.com?subject=Project%20management%20intro%20call">Book a free intro call</a><a class="btn" href="https://www.linkedin.com/in/yousefelyan" target="_blank" rel="noopener">Full history on LinkedIn ↗</a></div></div>
 </div></section>
 
-<section id="structure"><div class="wrap">
+<section id="structure" data-only="games all"><div class="wrap">
 <div class="head"><h2>the <em>structure</em>.</h2><span class="num" id="n2"></span></div>
 <p class="intro">Who owns what in a studio I run. Tap a role to see its job, or switch to the full studio.</p><details class="mini"><summary>How I set it up</summary><p>This is my organisation breakdown structure. I sit in three seats, each with its own remit: consultant, head of production and project manager. Every role has one named owner, squads own whole systems, and discipline leads set the quality bar.</p></details>
 <div class="obs"><div class="bar"><b>studio OBS · tap a role<span class="swipe"> · swipe sideways</span></b><div class="seg" role="group" aria-label="Studio size"><button id="obsSmall" aria-pressed="true">Small team</button><button id="obsFull" aria-pressed="false">Full studio</button></div></div>
 <div class="hats" id="hats" role="group" aria-label="My seats"></div><div class="obsg"><div class="otree"><div class="oin" id="oin"></div></div><div class="opanel" id="opanel" aria-live="polite"></div></div>
 <div class="olegend"><span>delivery and reporting</span><span class="d">advises or sets the quality bar</span></div></div>
 </div></section>
-<section id="work"><div class="wrap">
+<section id="work" data-only="software games all"><div class="wrap">
 <div class="head"><h2>the <em>work</em>.</h2><span class="num" id="n1"></span></div>
 <div class="idx">
 <div class="list" role="tablist" id="list"></div>
@@ -462,23 +496,23 @@ dialog#pjd::backdrop{background-color:rgba(0,0,0,0);transition:background-color 
 <section id="path"><div class="wrap">
 <div class="head"><h2>the <em>path</em>.</h2><span class="num" id="n3"></span></div>
 <div class="now" id="now"></div>
-<div class="folds"><details class="fold"><summary><b>Before that</b><span>6 roles</span></summary><div class="fb"><div class="tl" id="tl"></div></div></details></div>
+<div class="folds"><details class="fold"><summary><b id="tlh"></b><span id="tln"></span></summary><div class="fb"><div class="tl" id="tl"></div></div></details></div>
 </div></section>
 
 <section id="method"><div class="wrap">
 <div class="head"><h2>how i <em>work</em>.</h2><span class="num" id="n4"></span></div>
-<p class="intro">Three seats, usually three people. I cover all of them.</p><details class="mini"><summary>What that means</summary><p>Production, design and project management are usually separate. I own the planning, analysis and design phase and scale it up as the project grows.</p></details>
+<p class="intro" data-only="games all">Three seats, usually three people. I cover all of them.</p><p class="intro" data-only="start software">The same rhythm and the same rules on every project.</p><details class="mini" data-only="games all"><summary>What that means</summary><p>Production, design and project management are usually separate. I own the planning, analysis and design phase and scale it up as the project grows.</p></details>
 <div class="how2">
-<figure><figcaption><b>How a feature is broken down</b><span>Stories set the need. Architecture turns them into tasks.</span></figcaption><div role="img" aria-label="A feature splits into user stories and development tasks. Each story leads to architecture, which feeds the development tasks. Each task lists its art and code dependencies."><svg class="tw" viewBox="0 0 760 270" aria-hidden="true"><path d="M380 48v26M150 100V74h440v26M150 146v66M590 146v34M470 212v-32h210v32"/><path class="ds" d="M240 235h75V123h165"/><rect class="hd" x="280" y="2" width="200" height="46" rx="11"/><text class="ht" x="380.0" y="30.5">Feature</text><rect class="bx" x="60" y="100" width="180" height="46" rx="11"/><text class="" x="150.0" y="128.5">User story</text><rect class="bx" x="480" y="100" width="220" height="46" rx="11"/><text class="" x="590.0" y="128.5">Development task</text><rect class="bx" x="60" y="212" width="180" height="46" rx="11"/><text class="" x="150.0" y="240.5">Architecture</text><rect class="bx" x="385" y="212" width="170" height="46" rx="11"/><text class="" x="470.0" y="240.5">Art dependency</text><rect class="bx" x="585" y="212" width="170" height="46" rx="11"/><text class="" x="670.0" y="240.5">Code dependency</text></svg><svg class="tn" viewBox="0 0 350 312" aria-hidden="true"><path d="M175 46v20M73 86V66h196v20M73 132v32M269 132v98"/><path d="M99 254V230h170v24"/><path class="ds" d="M146 187h23V109h19"/><rect class="hd" x="85" y="1" width="180" height="46" rx="11"/><text class="ht" x="175.0" y="29.5">Feature</text><rect class="bx" x="1" y="86" width="145" height="46" rx="11"/><text class="" x="73.5" y="114.5">User story</text><rect class="bx" x="188" y="86" width="161" height="46" rx="11"/><text class="" x="268.5" y="114.5">Development task</text><rect class="bx" x="1" y="164" width="145" height="46" rx="11"/><text class="" x="73.5" y="192.5">Architecture</text><rect class="bx" x="26" y="254" width="146" height="46" rx="11"/><text class="" x="99.0" y="282.5">Art dependency</text><rect class="bx" x="190" y="254" width="158" height="46" rx="11"/><text class="" x="269.0" y="282.5">Code dependency</text></svg></div></figure>
+<figure data-only="games all"><figcaption><b>How a feature is broken down</b><span>Stories set the need. Architecture turns them into tasks.</span></figcaption><div role="img" aria-label="A feature splits into user stories and development tasks. Each story leads to architecture, which feeds the development tasks. Each task lists its art and code dependencies."><svg class="tw" viewBox="0 0 760 270" aria-hidden="true"><path d="M380 48v26M150 100V74h440v26M150 146v66M590 146v34M470 212v-32h210v32"/><path class="ds" d="M240 235h75V123h165"/><rect class="hd" x="280" y="2" width="200" height="46" rx="11"/><text class="ht" x="380.0" y="30.5">Feature</text><rect class="bx" x="60" y="100" width="180" height="46" rx="11"/><text class="" x="150.0" y="128.5">User story</text><rect class="bx" x="480" y="100" width="220" height="46" rx="11"/><text class="" x="590.0" y="128.5">Development task</text><rect class="bx" x="60" y="212" width="180" height="46" rx="11"/><text class="" x="150.0" y="240.5">Architecture</text><rect class="bx" x="385" y="212" width="170" height="46" rx="11"/><text class="" x="470.0" y="240.5">Art dependency</text><rect class="bx" x="585" y="212" width="170" height="46" rx="11"/><text class="" x="670.0" y="240.5">Code dependency</text></svg><svg class="tn" viewBox="0 0 350 312" aria-hidden="true"><path d="M175 46v20M73 86V66h196v20M73 132v32M269 132v98"/><path d="M99 254V230h170v24"/><path class="ds" d="M146 187h23V109h19"/><rect class="hd" x="85" y="1" width="180" height="46" rx="11"/><text class="ht" x="175.0" y="29.5">Feature</text><rect class="bx" x="1" y="86" width="145" height="46" rx="11"/><text class="" x="73.5" y="114.5">User story</text><rect class="bx" x="188" y="86" width="161" height="46" rx="11"/><text class="" x="268.5" y="114.5">Development task</text><rect class="bx" x="1" y="164" width="145" height="46" rx="11"/><text class="" x="73.5" y="192.5">Architecture</text><rect class="bx" x="26" y="254" width="146" height="46" rx="11"/><text class="" x="99.0" y="282.5">Art dependency</text><rect class="bx" x="190" y="254" width="158" height="46" rx="11"/><text class="" x="269.0" y="282.5">Code dependency</text></svg></div></figure>
 <figure><figcaption><b>The sprint cycle</b><span>Six steps, then it starts again.</span></figcaption><ol class="cyc"><li><b>Kick-off</b><span>Overview of the work</span></li><li><b>Planning</b><span>Assign the backlog</span></li><li><b>Daily reports</b><span>Progress per task</span></li><li><b>Workshop</b><span>Prepare the next sprint</span></li><li><b>Review</b><span>Handover and feedback</span></li><li><b>Retrospective</b><span>What to improve</span></li></ol></figure>
 </div>
 <div class="method" id="mlist"></div>
-<div class="folds"><details class="fold"><summary><b>See the work for yourself</b><span>14 games &amp; groups</span></summary><div class="fb"><div class="svc" id="games"></div></div></details></div>
+<div class="folds" data-only="games all"><details class="fold"><summary><b>See the work for yourself</b><span>14 games &amp; groups</span></summary><div class="fb"><div class="svc" id="games"></div></div></details></div>
 </div></section>
 
 
 
-<section id="handbook"><div class="wrap">
+<section id="handbook" data-only="games all"><div class="wrap">
 <div class="head"><h2>the <em>playbook</em>.</h2><span class="num"><b>10</b> chapters</span></div>
 <p class="intro">One production playbook for running and auditing studios of any size. The full version, fitted to your studio, comes with every engagement.</p>
 <div class="folds"><details class="fold"><summary><b>See what’s inside</b><span>10 chapters</span></summary><div class="fb"><div class="hbk" id="hbk"></div></div></details></div>
@@ -487,9 +521,11 @@ dialog#pjd::backdrop{background-color:rgba(0,0,0,0);transition:background-color 
 
 <section id="contact"><div class="wrap">
 <div class="head"><h2>say <em>hi</em>.</h2><span class="num" id="n6"></span></div>
-<p class="intro">Send me your studio, your game and what's slowing you down. I reply within a day (Cairo time, UTC+2).</p>
+<p class="intro"><span data-only="games">Send me your studio, your game and what's slowing you down.</span><span data-only="start software all">Send me your project and what's slowing you down.</span> I reply within a day (Cairo time, UTC+2).</p>
 <div class="handles" id="handles"></div>
 </div></section>
+
+<div id="vbar" role="group" aria-label="Showing"><button type="button" data-pick="software" aria-pressed="false">Software<i>&nbsp;Development</i></button><button type="button" data-pick="games" aria-pressed="false">Game Production</button><button type="button" data-pick="all" aria-pressed="false">All<i>&nbsp;work</i></button></div>
 
 <dialog id="letter" tabindex="-1" data-lenis-prevent aria-label="Recommendation letter from Solaria Interactive"><div class="dhead"><b>Recommendation · Kerven Wolf Sincere, Founder &amp; CEO, Solaria Interactive</b><button id="closel" type="button">Close</button></div><img src="solaria-recommendation.jpg" alt="Letter of recommendation for Yousef Elyan from the Founder and CEO of Solaria Interactive LLC, dated October 23, 2025"><p class="quote">“Yousef is, without question, the kind of leader who uplifts those around him.”</p></dialog>
 <dialog id="pjd" tabindex="-1" data-lenis-prevent aria-labelledby="pjh"><button id="pjx" type="button" aria-label="Close">✕</button><div class="sh" id="sh"></div><div class="shn" id="shn"></div><div class="pjt" id="pjt"></div></dialog>
@@ -504,6 +540,7 @@ dialog#pjd::backdrop{background-color:rgba(0,0,0,0);transition:background-color 
 <script>
 {
 const $=id=>document.getElementById(id);
+const H=document.documentElement,view=()=>H.dataset.view,onView=[];/* onView: redraws to run when the visitor switches path */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* loader */
@@ -511,11 +548,12 @@ const L=$('loader'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matche
 if(reduce||window.top!==window)L.classList.add('done');else{let p=0;const t=setInterval(()=>{p=Math.min(100,p+7+(Math.random()*12|0));$('pct').textContent=p+'%';if(p>=100){clearInterval(t);setTimeout(()=>L.classList.add('done'),150)}},60)}
 
 /* sprint board: drag between columns, tap to advance, add tasks */
-const base=[['Backlog in Jira','pm'],['Game design doc','design'],['Asset commissions','art'],['Architecture workshop','tech'],['Sprint demo','team'],['Soft launch plan','live ops']];
+const sdlc=[['Requirements','analysis'],['High-level design','design'],['Backlog in Jira','planning'],['Build and review','development'],['Acceptance tests','testing'],['Release','deployment']];
+const gameBase=[['Backlog in Jira','pm'],['Game design doc','design'],['Asset commissions','art'],['Architecture workshop','tech'],['Sprint demo','team'],['Soft launch plan','live ops']];
 let tasks,st,day,timer=null,dragI=null;
 const draw=()=>{for(let c=0;c<3;c++){const col=$('c'+c);col.querySelectorAll('.card').forEach(e=>e.remove());tasks.forEach((t,i)=>{if(st[i]===c)col.insertAdjacentHTML('beforeend',`<div class="card" draggable="true" tabindex="0" role="button" data-i="${i}" aria-label="${esc(t[0])}, move to next column">${esc(t[0])}<i>${esc(t[1])}</i></div>`)})}
  const done=st.filter(x=>x===2).length;$('m').style.width=(done/tasks.length*100)+'%';$('day').textContent=done===tasks.length?'Sprint done, demo ready 🎉'.replace(' 🎉',''):`Day ${day} of 5 · ${done}/${tasks.length} done`};
-const reset=()=>{tasks=base.map(x=>x.slice());st=[1,1,0,0,0,0];day=1;draw()};
+const reset=()=>{tasks=(view()==='games'?gameBase:sdlc).map(x=>x.slice());st=[1,1,0,0,0,0];day=1;draw()};
 const step=()=>{if(st.every(x=>x===2)){reset();return}
  day++;if(day>5){st=st.map(()=>2);draw();return}
  const d=st.indexOf(1);if(d>-1)st[d]=2;const n=st.indexOf(0);if(n>-1)st[n]=1;
@@ -537,9 +575,10 @@ $('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('newt').val
 $('step').addEventListener('click',()=>{stopAuto();step()});
 $('reset').addEventListener('click',()=>{stopAuto();reset()});
 $('auto').addEventListener('click',()=>{if(timer){stopAuto();return}timer=setInterval(step,1100);$('auto').setAttribute('aria-pressed','true');$('auto').textContent='Pause'});
-reset();
+reset();onView.push(()=>{stopAuto();reset()});
 /* hero */
-const words=['production','sprints','studio audits','workflows','org structures','backlogs','live ops','game launches'];let wi=0;
+const wordSets={games:['production','sprints','studio audits','workflows','org structures','backlogs','live ops','game launches'],software:['software projects','requirements','sprints','backlogs','workflows','tool rollouts'],start:['projects','sprints','backlogs','workflows','delivery']};let words,wi=0;
+const setWords=()=>{words=wordSets[view()]||wordSets.start;wi=0;$('rw').textContent=words[0]};setWords();onView.push(setWords);
 $('rw').addEventListener('click',()=>{wi=(wi+1)%words.length;$('rw').textContent=words[wi]});
 if(!reduce)setInterval(()=>{if(document.activeElement!==$('rw')){wi=(wi+1)%words.length;$('rw').textContent=words[wi]}},2600);
 const hd=document.getElementById('top'),gl=document.getElementById('glow');let gq=null;hd.addEventListener('pointermove',e=>{const x=e.clientX,y=e.clientY;if(gq)return;gq=requestAnimationFrame(()=>{gq=null;const r=hd.getBoundingClientRect();gl.style.transform=`translate3d(${x-r.left}px,${y-r.top}px,0)`})},{passive:true});
@@ -600,7 +639,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)
 addEventListener('resize',()=>{if(D.open)fit()});
 S.addEventListener('scroll',()=>{const i=Math.round(S.scrollLeft/S.clientWidth);if(i!==at){at=i;}mark()},{passive:true});
 D.addEventListener('keydown',e=>{if(cnt>1&&!e.target.closest('.z.big')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();go(at+(e.key==='ArrowRight'?1:-1))}});
-$('n0').innerHTML=`<b>${soft.length}</b> software · <b>${games.length}</b> games`;
+$('lw').innerHTML=[['flow','User flow'],['use-case','Use cases'],['activity','Activity diagram'],['board','Jira board']].map(([f,t])=>shot(lime,'limewize-'+f,'',t)).join('');
+$('lwbs').innerHTML=lime.im.find(m=>m.h).h;
+const count=()=>{const a=`<b>${soft.length}</b> software`,b=`<b>${games.length}</b> games`,v=view();$('n0').innerHTML=v==='software'?a+' projects':v==='games'?b:a+' · '+b};count();onView.push(count);
 }
 /* work index */
 const work=[
@@ -617,6 +658,9 @@ const work=[
  {t:'Live ops that keep players coming back',tag:'Willzic Productions · live operations',d:'As Head of Live Operations I lead live ops across Willzic\u2019s partnered games: the update calendar, in-game events and the fixes that follow, so each game keeps giving players a reason to return after launch. The portfolio includes Urban Graffiti, Get Chased by Hulk, A Very Deep Pool and Roller Life.',spec:[['Role','Head of Live Operations'],['Portfolio','7 games, 95M combined visits'],['Peak','18.9K combined players'],['Owns','Updates, events, player return']],u:'https://willzic.productions/team',l:'Willzic team page'},
  {t:'Taking a construction firm onto an ERP',tag:'Smart Construction · operations',d:'Leading the Odoo ERP rollout that moves a construction company\u2019s operations from paper and spreadsheets to digital processes. My finance internships there and at Concrete Plus (inventory audits, cost analysis, site logs) mean I know the processes being replaced.',spec:[['System','Odoo ERP'],['Scope','Operations moved to digital'],['Role','Associate Project Manager'],['Since','Sep 2026']]}
 ];
+/* which entries each path shows, in order; numbers are places in the list above */
+const workIn={software:[2,11,7,0,6],games:[0,1,3,4,5,6,8,9,10]};
+const allWork=work.slice();
 const caps=[
  ['Project management','Run delivery end to end','Plan, schedule and track multiple titles at once, from kickoff to shippable milestones.'],
  ['Project management','Agile & Scrum setup','Sprint rhythm, ceremonies, definition of done and a status flow artists and programmers both use.'],
@@ -651,10 +695,14 @@ const caps=[
  ['Tools & automation','AI-assisted workflows','AI agents working the backlog and internal tools built on proper system design.'],
  ['Tools & automation','ERP rollouts','Odoo implementation and moving company operations to digital processes.']
 ];
-const cats=['All',...new Set(caps.map(c=>c[0]))];let cf='All';
-const drawCaps=()=>{$('capf').innerHTML=cats.map(c=>`<button aria-pressed="${c===cf}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
- $('capgrid').innerHTML=caps.filter(c=>cf==='All'||c[0]===cf).map(([a,b,d])=>`<div class="cap"><span>${esc(a)}</span><b>${esc(b)}</b><p>${esc(d)}</p></div>`).join('')};
-$('capf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawCaps()}});drawCaps();$('capn').textContent=`${caps.length} things, ${cats.length-1} areas`;
+/* software: leave out anything worded for game studios; games: leave out the ERP work */
+const capText=d=>view()==='software'?d.replace('Break a game down','Break a product down').replace('artists and programmers both use','the whole team uses'):d;
+const capIn=c=>{const v=view();return v==='software'?!/game|live ops|studio|artist|producer|production|\baudio|asset|soft-launch/i.test([c[0]==='Studio & departments'?'':c[0],c[1],capText(c[2])].join(' ')):v==='games'?c[1]!=='ERP rollouts':true};
+const areaName=a=>view()==='software'&&a==='Studio & departments'?'Departments':a;
+let vcaps,cats,cf='All';const setCaps=()=>{vcaps=caps.filter(capIn);cats=['All',...new Set(vcaps.map(c=>c[0]))];cf='All';$('capn').textContent=`${vcaps.length} things, ${cats.length-1} areas`};setCaps();
+const drawCaps=()=>{$('capf').innerHTML=cats.map(c=>`<button aria-pressed="${c===cf}" data-c="${esc(c)}">${esc(areaName(c))}</button>`).join('');
+ $('capgrid').innerHTML=vcaps.filter(c=>cf==='All'||c[0]===cf).map(([a,b,d])=>`<div class="cap"><span>${esc(areaName(a))}</span><b>${esc(b)}</b><p>${esc(capText(d))}</p></div>`).join('')};
+$('capf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cf=b.dataset.c;drawCaps()}});drawCaps();onView.push(()=>{setCaps();drawCaps()});
 let w=0,open3=false,story=false;
 const pad=n=>String(n).padStart(2,'0');
 const showWork=()=>{const x=work[w];$('n1').innerHTML=`<b>${pad(w+1)}</b> / ${pad(work.length)} things I\u2019ve done`;
@@ -665,7 +713,7 @@ const showWork=()=>{const x=work[w];$('n1').innerHTML=`<b>${pad(w+1)}</b> / ${pa
  $('next').addEventListener('click',()=>{w=(w+1)%work.length;showWork()})};
 $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='more'){open3=true;showWork();return}w=+b.dataset.i;showWork()});
 $('list').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();w=(w+(e.key==='ArrowDown'?1:work.length-1))%work.length;showWork();$('list').querySelector(`[data-i="${w}"]`).focus()}});
-showWork();
+const setWork=()=>{const k=workIn[view()];work.splice(0,work.length,...(k?k.map(i=>allWork[i]):allWork));w=0;open3=false;story=false;$('wkn').textContent=work.length;showWork()};setWork();onView.push(setWork);
 
 /* experience */
 const now=[
@@ -685,8 +733,17 @@ const past=[
  ['Jan – Feb 2026','Texas Regional Judge, Business Professionals of America','Scored and coached visual design teams on their branding packages.'],
  ['2024 – 2026','Finance internships, Concrete Plus and Smart Construction','Inventory audits, usage and cost analysis, site logs and cheque tracking.']
 ];
-$('now').innerHTML=now.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b><small>${esc(r.w)}</small><details class="mini"><summary>What I do</summary>${r.d?`<p>${esc(r.d)}</p>`:''}${r.u?`<a class="go" href="${esc(r.u)}"${r.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(r.l)} ↗</a>`:''}</details></div>`).join('');
-$('tl').innerHTML=past.map(([a,b,c,u,l,x])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}<span class="links2">${x?`<button class="letterbtn" type="button">Read the CEO’s recommendation letter</button>`:''}${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`:''}</span></span></div>`).join('');
+/* each path leads with its own roles; every other role stays in the fold, so the record is always complete */
+const SC=now.find(r=>r.org==='Smart Construction'),CL=now[0];
+const IBM={org:'IBM',t:'Project Manager Intern',d:past[3][2],w:past[3][0],u:'#projects',l:'See the project',p:past[3]};
+const HPM={org:'Solaria Interactive',t:'Head Project Manager',d:past[0][2],w:past[0][0],u:past[0][3],l:past[0][4],p:past[0]};
+const lead={start:[CL,IBM,SC,HPM],software:[IBM,SC],games:now.filter(r=>r!==SC),all:now};
+const drawPath=()=>{const top=lead[view()],rest=[...now.filter(r=>!top.includes(r)).map(r=>[r.w,r.t+', '+r.org,r.d,r.u,r.l]),...past.filter(p=>!top.some(r=>r.p===p))];
+$('now').innerHTML=top.map(r=>`<div><span class="org">${esc(r.org)}</span><b>${esc(r.t)}</b><small>${esc(r.w)}</small><details class="mini"><summary>What I ${r.p?'did':'do'}</summary><p>${esc(r.d)}</p>${r.u?`<a class="go" href="${esc(r.u)}"${r.u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(r.l)}${r.u[0]==='#'?'':' ↗'}</a>`:''}</details></div>`).join('');
+$('tl').innerHTML=rest.map(([a,b,c,u,l,x])=>`<div><i>${esc(a)}</i><span><b>${esc(b)}</b>${c?`<p>${esc(c)}</p>`:''}<span class="links2">${x?`<button class="letterbtn" type="button">Read the CEO’s recommendation letter</button>`:''}${u?`<a class="go" href="${esc(u)}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${esc(l)}${u[0]==='#'?'':' ↗'}</a>`:''}</span></span></div>`).join('');
+$('tlh').textContent=view()==='all'?'Before that':'All other roles';$('tln').textContent=rest.length+' roles';
+$('n3').innerHTML=view()==='all'||view()==='games'?`<b>${top.length}</b> roles now · ${rest.length} ${view()==='all'?'before':'more'}`:`<b>${now.length+past.length}</b> roles in all`};
+drawPath();onView.push(drawPath);
 const dlg=$('letter');document.addEventListener('click',e=>{if(e.target.closest('.letterbtn')){dlg.showModal();dlg.focus({preventScroll:true})}if(e.target.closest('#closel')||e.target===dlg)dlg.close()});
 
 
@@ -701,7 +758,9 @@ const method=[
  ['Technical literacy','I speak modelling, animation, programming and system design without being a hands-on developer, and I build internal tools with AI-assisted coding backed by proper architecture.'],
  ['Detailed, then simple','I start detailed, sometimes overcomplicated, to find out how the team should really run. Then I simplify until the work feels seamless.']
 ];
-$('mlist').innerHTML=method.map(([a,b])=>`<div><details class="mini"><summary><b>${esc(a)}</b></summary><p>${esc(b)}</p></details></div>`).join('');
+/* the same six principles, in neutral words outside the game path */
+const plain=t=>['games','all'].includes(view())?t:t.replace('a studio\u2019s','a team\u2019s').replace('take a game','take a product').replace('for the game','for the product').replace('modelling, animation, programming and system design','programming and system design');
+const drawMethod=()=>{$('mlist').innerHTML=method.map(([a,b])=>`<div><details class="mini"><summary><b>${esc(a)}</b></summary><p>${esc(plain(b))}</p></details></div>`).join('')};drawMethod();onView.push(drawMethod);
 const proof=[['Solaria Interactive and studios I\u2019ve run',[['Kaiju Revolution','https://www.roblox.com/games/17253714789/Kaiju-Revolution'],['CyberNet BETA','https://www.roblox.com/games/94098365156148/CyberNet-BETA'],['Titanage REVAMP','https://www.roblox.com/communities/672765555/Titanage-REVAMP'],['The Last Dance (Oathcrown)','https://www.roblox.com/communities/15749575/OATHCROWN'],['Nocturnal Studios','https://www.roblox.com/communities/7421064']]],
  ['Other studios I project-manage',[['Escape from Roblox (EFR)','https://www.roblox.com/games/131734762450209/EFR'],['Noobly Studios','https://www.roblox.com/communities/35288134']]],
  ['Willzic Productions, games I run live ops for',[['Urban Graffiti','https://www.roblox.com/games/124675142564227/Urban-Graffiti'],['A Very Deep Pool','https://www.roblox.com/games/16539629369/A-Very-Deep-Pool'],['Get Chased by Hulk','https://www.roblox.com/games/101527854251487/Get-Chased-by-Hulk'],['Roller Life','https://www.roblox.com/games/80379629003961/Roller-Life'],['Dress My Room','https://www.roblox.com/games/97346690830559/Dress-My-Room'],['Project Clutch Up','https://www.roblox.com/games/90861052496961/Project-Clutch-Up'],['Top Corner Free Kick','https://www.roblox.com/games/75402278775496/Top-Corner-Free-Kick']]]];
@@ -794,7 +853,7 @@ const oin=$('oin');
 const isMe=id=>M[mode].me.includes(id);
 const node=id=>{const [t,sub]=N[id];return `<button class="onode${isMe(id)?' me':''}" data-o="${id}" aria-pressed="${sel===id}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</button>`};
 const band=id=>`<button class="oband" data-o="${id}" aria-pressed="${sel===id}" aria-label="${esc(N[id][0])}">${M[mode].squads.map(([n,c])=>`<span class="sq">${esc(n)}<i>${c.map(x=>`<span>${esc(x)}</span>`).join('')}</i></span>`).join('')}</button>`;
-const lines=(anim)=>{const r=oin.getBoundingClientRect();const pos=id=>oin.querySelector(`[data-o="${id}"]`).getBoundingClientRect();
+const lines=(anim)=>{if(!oin.offsetParent)return;const r=oin.getBoundingClientRect();const pos=id=>oin.querySelector(`[data-o="${id}"]`).getBoundingClientRect();
  const path=([a,b])=>{const A=pos(a),B=pos(b);const x1=A.left+A.width/2-r.left,y1=A.bottom-r.top,y2=B.top-r.top;
   let x2=B.left+B.width/2-r.left;if(b==='sq'||b==='ssq')x2=Math.min(Math.max(x1,B.left-r.left+12),B.right-r.left-12);
   if(a==='con')x2=B.right-r.left-14;const ym=y1+(y2-y1)/2;return `M${x1} ${y1}V${ym}H${x2}V${y2}`};
@@ -816,7 +875,7 @@ $('hats').addEventListener('click',e=>{const b=e.target.closest('button[data-h]'
 const setMode=m=>{mode=m;sel=m==='full'?'hop':'sprod';$('obsFull').setAttribute('aria-pressed',m==='full');$('obsSmall').setAttribute('aria-pressed',m==='small');draw();ctr()};
 $('obsFull').addEventListener('click',()=>setMode('full'));$('obsSmall').addEventListener('click',()=>setMode('small'));
 const ot=oin.parentElement;const ctr=()=>{ot.scrollLeft=(ot.scrollWidth-ot.clientWidth)/2};addEventListener('resize',()=>lines(false));document.fonts&&document.fonts.ready.then(()=>lines(false));
-draw();ctr();
+draw();ctr();onView.push(()=>{lines(false);ctr()});
 }
 
 /* contact chooser: mailto opens nothing for many visitors, so offer webmail, app, copy and Discord */
@@ -834,9 +893,26 @@ $('mbx').addEventListener('click',()=>D.close());D.addEventListener('click',e=>{
 }
 
 /* section labels that count */
-$('n3').innerHTML=`<b>${now.length}</b> roles now · ${past.length} before`;
-$('n4').innerHTML=`<b>${method.length}</b> principles · ${proof.reduce((a,[,g])=>a+g.length,0)} games & groups to check`;
+const n4=()=>{$('n4').innerHTML=`<b>${method.length}</b> principles`+(['games','all'].includes(view())?` · ${proof.reduce((a,[,g])=>a+g.length,0)} games & groups to check`:'')};n4();onView.push(n4);
 $('n6').innerHTML=`<b>${handles.length}</b> ways to reach me`;
+
+/* paths: pick one and only its sections stay. The choice sits in the address (?for=software), so it can be shared. */
+{
+const mark=()=>document.querySelectorAll('button[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===view()));
+const set=v=>{if(v!==view()){H.dataset.view=v;onView.forEach(f=>f());place();
+  if($('all').getAttribute('aria-pressed')==='true')document.querySelectorAll('details').forEach(d=>d.open=true);
+  try{history.replaceState(history.state,'',(v==='start'?location.pathname:'?for='+v)+location.hash)}catch(e){}}mark()};
+const to=el=>{if(window.lenis){lenis.resize();lenis.scrollTo(el,{duration:reduce?.5:.95,force:true})}else el.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+/* a link to a section outside the current path switches to the path that has it */
+const home={beyond:'software',sdlc:'software',hire:'games',structure:'games',handbook:'games'};
+const reveal=hash=>{const el=hash&&hash.length>1&&document.getElementById(hash.slice(1));if(el&&el.matches('section')&&!el.offsetParent)set(home[el.id]||'all')};
+window.joeView={get:view,reveal};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){e.preventDefault();set(b.dataset.pick);to($('projects'));return}
+ const a=e.target.closest('a[href^="#"]');if(a)reveal(a.getAttribute('href'))},true);
+if(location.hash){const h=location.hash;reveal(h);const el=document.getElementById(h.slice(1));if(el)el.scrollIntoView({behavior:'instant'})}
+mark();
+new IntersectionObserver(([x])=>$('vbar').classList.toggle('on',!x.isIntersecting&&x.boundingClientRect.top<0)).observe($('pick'));
+}
 
 }
 </script>
@@ -850,6 +926,6 @@ if(window.Lenis){
  document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>d.open?l.stop():l.start()).observe(d,{attributes:true,attributeFilter:['open']}));
 }
 </script>
-<script src="stage.js?v=20261223c"></script>
+<script src="stage.js?v=20270102a"></script>
 </body>
 </html>
